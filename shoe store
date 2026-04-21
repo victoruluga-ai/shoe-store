@@ -1,0 +1,172 @@
+/shoe-store
+  ├── index.html
+  ├── style.css
+  ├── script.js
+  └── images/<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shoe Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>👟 Shoe Store</h1>
+  <nav>
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('men')">Men</button>
+    <button onclick="filterProducts('women')">Women</button>
+    <button onclick="filterProducts('sports')">Sports</button>
+  </nav>
+  <div class="cart" onclick="toggleCart()">
+    🛒 Cart (<span id="cart-count">0</span>)
+  </div>
+</header>
+
+<section id="products" class="products"></section>
+
+<!-- Cart -->
+<div id="cart-modal" class="cart-modal hidden">
+  <h2>Your Cart</h2>
+  <ul id="cart-items"></ul>
+  <p>Total: $<span id="total">0</span></p>
+
+  <h3>Checkout</h3>
+  <p>Payment Options:</p>
+  <ul>
+    <li>M-Pesa 📱</li>
+    <li>PayPal</li>
+    <li>Card</li>
+  </ul>
+
+  <button onclick="checkout()">Checkout</button>
+  <button onclick="toggleCart()">Close</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>body {
+  font-family: Arial;
+  margin: 0;
+  background: #f5f5f5;
+}
+
+header {
+  background: black;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+nav button {
+  margin: 5px;
+  padding: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+}
+
+button {
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-modal {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  background: white;
+  padding: 20px;
+}
+
+.hidden {
+  display: none;
+}const products = [
+  { id: 1, name: "Men Sneaker", price: 50, category: "men", img: "https://via.placeholder.com/200" },
+  { id: 2, name: "Women Heels", price: 70, category: "women", img: "https://via.placeholder.com/200" },
+  { id: 3, name: "Sports Shoes", price: 90, category: "sports", img: "https://via.placeholder.com/200" }
+];
+
+let cart = [];
+
+function displayProducts(list) {
+  const container = document.getElementById("products");
+  container.innerHTML = "";
+
+  list.forEach(p => {
+    container.innerHTML += `
+      <div class="card">
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <p>$${p.price}</p>
+        <button onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>
+    `;
+  });
+}
+
+function filterProducts(category) {
+  if (category === "all") {
+    displayProducts(products);
+  } else {
+    displayProducts(products.filter(p => p.category === category));
+  }
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  cart.push(product);
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("cart-count").innerText = cart.length;
+
+  const list = document.getElementById("cart-items");
+  list.innerHTML = "";
+
+  let total = 0;
+
+  cart.forEach(item => {
+    total += item.price;
+    list.innerHTML += `<li>${item.name} - $${item.price}</li>`;
+  });
+
+  document.getElementById("total").innerText = total;
+}
+
+function toggleCart() {
+  document.getElementById("cart-modal").classList.toggle("hidden");
+}
+
+function checkout() {
+  alert("Order placed! (Demo)");
+  cart = [];
+  updateCart();
+}
+
+displayProducts(products);
